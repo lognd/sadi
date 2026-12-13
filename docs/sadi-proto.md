@@ -19,8 +19,6 @@ The Rust workspace lives at the repo root (`members = ["crates/*"]`).
   injection; see [device/sim-faults.md](device/sim-faults.md).
 - `session`: typestate Disconnected/Connected/Streaming/Stopped handle with
   retries and a raw-RX tap; see [device/session.md](device/session.md).
-- Type-design conventions (typestate, newtypes, lints):
-  [rust-type-design.md](rust-type-design.md).
 - Empty stubs, one owner ticket each:
   `replay`, `v3`, `sim::byte_faults`.
 

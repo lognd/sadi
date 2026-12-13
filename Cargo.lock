@@ -396,6 +396,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sadi-fw"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "sadi-proto",
+ "serde_json",
+]
+
+[[package]]
 name = "sadi-proto"
 version = "0.1.0"
 dependencies = [

@@ -1,5 +1,7 @@
 # 3. Flash it
 
+Status: current
+
 Needs an Atmel/Microchip PDI programmer connected to the board's PDI header and
 a tool such as `avrdude` (part `x64a3u`).
 

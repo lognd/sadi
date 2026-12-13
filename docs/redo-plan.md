@@ -1,6 +1,6 @@
 # Redo plan: sadi becomes the SADI v2.7 firmware repo plus tutorials
 
-Status: executed (removals approved by the owner; firmware source still to be recovered)
+Status: current
 
 ## 1. Survey (what the repo is today)
 

@@ -19,7 +19,7 @@ The Rust workspace lives at the repo root (`members = ["crates/*"]`).
   injection; see [device/sim-faults.md](device/sim-faults.md).
 - `session`: typestate Disconnected/Connected/Streaming/Stopped handle with
   retries and a raw-RX tap; see [device/session.md](device/session.md).
-- Empty stubs, one owner ticket each:
+- Remaining stubs:
   `replay`, `v3`, `sim::byte_faults`.
 
 The wire protocol is unverified until a hardware session; see

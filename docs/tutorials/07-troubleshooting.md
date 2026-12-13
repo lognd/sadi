@@ -1,5 +1,7 @@
 # 7. Troubleshooting
 
+Status: current
+
 - Port not listed: check the udev rules and group membership (tutorial 3), then
   re-plug.
 - Missing or garbled packets: the decoder resyncs on the sync byte and tail;

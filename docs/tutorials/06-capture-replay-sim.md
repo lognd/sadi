@@ -1,5 +1,7 @@
 # 6. Capture, replay and the simulator
 
+Status: current
+
 Record every byte of a run, then replay it offline:
 
 ```

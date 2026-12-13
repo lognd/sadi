@@ -1,5 +1,7 @@
 # 2. Get the firmware
 
+Status: current
+
 Source and images live under `firmware/` (see [firmware/README.md](../../firmware/README.md)).
 Check what is present, then verify an image before flashing it:
 

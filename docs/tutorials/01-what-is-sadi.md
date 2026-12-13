@@ -1,5 +1,7 @@
 # 1. What the SADI is
 
+Status: current
+
 The SADI is a teaching-lab data-acquisition board. An ATxmega64A3U samples four
 ADC channels, two quadrature encoders and digital inputs, and streams
 fixed-size packets (612 bytes at up to 1000 per second on the v1.003 firmware)

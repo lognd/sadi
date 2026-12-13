@@ -1,5 +1,7 @@
 # 4. Connect and verify
 
+Status: current
+
 Plug in the board over USB, then list ports with the pilot tool:
 
 ```

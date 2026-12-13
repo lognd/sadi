@@ -1,5 +1,7 @@
 # 5. Talk to it: packets and commands
 
+Status: current
+
 A v1.003 command is 62 bytes: sync `0x55`, opcode, 56-byte payload, tail
 `AA 55 AA 55`; there is no CRC. The v3.41 protocol instead uses
 `55 <opcode> <payload> <crc16>`. The device sends fixed-size packets

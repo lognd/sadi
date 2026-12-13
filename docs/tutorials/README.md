@@ -1,5 +1,7 @@
 # Tutorials
 
+Status: current
+
 1. [What the SADI is](01-what-is-sadi.md)
 2. [Get the firmware](02-get-the-firmware.md)
 3. [Flash it](03-flash.md)

@@ -1,6 +1,6 @@
 # 3. Flash it
 
-Status: current
+Status: blocked until an AVR image exists (see [firmware/build.md](../../firmware/build.md))
 
 Needs an Atmel/Microchip PDI programmer connected to the board's PDI header and
 a tool such as `avrdude` (part `x64a3u`).

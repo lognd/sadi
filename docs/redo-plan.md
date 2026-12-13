@@ -21,7 +21,7 @@ Finding: the repo contains NO firmware source and no `.hex`. The only firmware h
 - `packaging/udev/99-sadi.rules`: needed to use the board on Linux.
 - Device docs under `docs/device/` and `docs/sadi-proto.md`.
 - frob files: `frob.toml`, `frob.lock`, `tickets/`, `changelog.d/`, toolchain and lint configs.
-- The firmware itself, once the owner supplies source or images (open question 1).
+- The rebuilt firmware core in `crates/sadi-fw` (open question 1 resolved).
 
 ## 3. What is removed or moved (needs owner approval)
 
@@ -61,7 +61,7 @@ Count is about 400 tracked files outside tickets, so this needs per-path command
 
 ## 6. Open questions
 
-1. Where is the v2.7 firmware (source, hex, build toolchain)? None is in the repo.
+1. RESOLVED: the owner approved a from-scratch rebuild from the protocol docs; the source-recovery route is dropped (ticket 01M9PZCGZK0E3HPD4BQTSE81V1). The portable core is `crates/sadi-fw`; the XMEGA HAL and image build need hardware.
 2. Is the v1.003/3.41 protocol work the right basis for v2.7, or does v2.7 differ?
 3. Keep `sadi-proto` and `hwprobe` as the tutorial host tooling?
 4. Approve the removal table in section 3?

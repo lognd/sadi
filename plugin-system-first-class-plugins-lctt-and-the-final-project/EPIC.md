@@ -2,11 +2,12 @@
 id = "01M6WFY7CGXVKS192DN0WXNCH9"
 title = "Plugin system: first-class plugins; lctt and the final project become plugins"
 type = "epic"
-category = "todo"
+category = "done"
+outcome = "wont-fix"
 priority = "high"
 reporter = "lognd"
 created = "2026-11-08T02:31:29Z"
-updated = "2026-11-08T02:31:29Z"
+updated = "2026-12-14T17:22:35Z"
 labels = ["plugins"]
 
 [[acceptance]]

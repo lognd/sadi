@@ -8,9 +8,9 @@ points = 5
 parent = "01M9R24VHEG55T772ESQN1BVB6"
 reporter = "lognd"
 created = "2026-11-08T00:08:19Z"
-updated = "2026-12-14T17:23:55Z"
+updated = "2026-12-14T17:24:23Z"
 idempotency_key = "sadi-hw3"
-labels = ["ws:rust", "needs-board", "hw-gated", "model:sonnet", "creates:docs/hardware-verification.md", "creates:docs/hardware/**", "creates:crates/sadi-proto/src/codec/**"]
+labels = ["ws:rust", "needs-board", "hw-gated", "model:sonnet", "creates:docs/hardware-verification.md", "creates:docs/hardware/**", "creates:crates/sadi-proto/src/codec/**", "no-story"]
 scope = ["docs/hardware-verification.md", "docs/hardware/**", "crates/sadi-proto/src/codec/**"]
 
 [[links]]

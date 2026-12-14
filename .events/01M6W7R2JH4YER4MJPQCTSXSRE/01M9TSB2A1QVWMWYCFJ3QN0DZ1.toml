@@ -1,0 +1,8 @@
+kind = "field"
+field = "labels"
+old = ["ws:rust", "needs-board", "hw-gated", "model:sonnet", "creates:docs/hardware-verification.md", "creates:docs/hardware/**", "creates:crates/sadi-proto/src/codec/**"]
+new = ["ws:rust", "needs-board", "hw-gated", "model:sonnet", "creates:docs/hardware-verification.md", "creates:docs/hardware/**", "creates:crates/sadi-proto/src/codec/**", "no-story"]
+reason = "Bench session with the physical board; not a user story."
+at = "2026-12-14T17:24:23Z"
+actor = "lognd"
+rev = 1

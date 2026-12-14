@@ -33,7 +33,9 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
-With frob installed, `frob check` is the full local gate.
+CI (`.github/workflows/ci.yml`) also builds the docs with warnings denied and runs
+`typos`, `zizmor`, `actionlint`, `cargo deny` and `cargo shear`; pull requests need
+`ci required` to pass. With frob installed, `frob check` is the full local gate.
 
 ## Rules every change follows
 

@@ -1,0 +1,6 @@
+[files]
+extend-exclude = ["changelog.d/", "Cargo.lock", "frob.lock"]
+
+[default]
+# Ticket ULIDs are not words.
+extend-ignore-identifiers-re = ["[0-9A-HJKMNP-TV-Z]{26}"]

@@ -1,0 +1,8 @@
+kind = "create"
+title = "Post-redo cleanup: docs refresh from sadi-ref, orphan ticket ledger, frob check burn-down"
+type = "task"
+category = "todo"
+priority = "high"
+at = "2026-12-14T17:22:13Z"
+actor = "lognd"
+rev = 1

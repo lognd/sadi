@@ -2,12 +2,13 @@
 id = "01M7305JYQ6AZA2Z92Y5QQ54BF"
 title = "Planner picks which gauge heights to use (height inventory like weights) with per-height uncertainty"
 type = "story"
-category = "in-progress"
+category = "done"
+outcome = "wont-fix"
 priority = "high"
 points = 3
 reporter = "lognd"
 created = "2026-11-10T15:10:34Z"
-updated = "2026-11-10T15:20:58Z"
+updated = "2026-12-14T17:22:30Z"
 labels = ["creates:python/tests/design/test_height_plan.py"]
 scope = ["python/sadi/design/**", "python/tests/design/**", "docs/design/**"]
 

@@ -2,12 +2,13 @@
 id = "01M6W7R0BA45XYP4MGXJ21Z778"
 title = "Frontend: React/TypeScript live view and workflow"
 type = "epic"
-category = "todo"
+category = "done"
+outcome = "wont-fix"
 priority = "high"
 parent = "01M6W78507Q819RQ7VXNFZEVFY"
 reporter = "lognd"
 created = "2026-11-08T00:08:16Z"
-updated = "2026-11-08T00:08:16Z"
+updated = "2026-12-14T17:22:34Z"
 idempotency_key = "sadi-e_web"
 +++
 

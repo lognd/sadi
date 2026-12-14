@@ -1,0 +1,8 @@
+kind = "transition"
+from = "todo"
+to = "done"
+outcome = "wont-fix"
+reason = "Delivered by the firmware redo merge (4f0d33e1) and the post-redo cleanup (~MW9RRV6); closed without closeout evidence."
+at = "2026-12-14T17:22:36Z"
+actor = "lognd"
+rev = 1

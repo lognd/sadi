@@ -2,12 +2,13 @@
 id = "01M6W7R0G9VM8M2C0QQNX209CZ"
 title = "Concurrency: acquisition thread, WAL writer thread, job pool, versioned results stream"
 type = "epic"
-category = "todo"
+category = "done"
+outcome = "wont-fix"
 priority = "high"
 parent = "01M6W78507Q819RQ7VXNFZEVFY"
 reporter = "lognd"
 created = "2026-11-08T00:08:17Z"
-updated = "2026-11-08T00:08:17Z"
+updated = "2026-12-14T17:22:35Z"
 idempotency_key = "sadi-e_conc"
 labels = ["ws:conc"]
 +++

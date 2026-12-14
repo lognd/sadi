@@ -1,0 +1,8 @@
+kind = "transition"
+from = "todo"
+to = "done"
+outcome = "wont-fix"
+reason = "Obsolete: the Python planner, server, GUI and plugin stack was deliberately removed when firmware-redo merged into main (4f0d33e1); the repo is firmware and tutorials only."
+at = "2026-12-14T17:22:28Z"
+actor = "lognd"
+rev = 1

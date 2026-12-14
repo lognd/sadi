@@ -1,0 +1,6 @@
+kind = "cycle"
+op = "retro"
+text = "Cycle work for the Python stack ended when the firmware redo (4f0d33e1) removed it; open items were dropped."
+at = "2026-12-14T17:23:50Z"
+actor = "lognd"
+rev = 1

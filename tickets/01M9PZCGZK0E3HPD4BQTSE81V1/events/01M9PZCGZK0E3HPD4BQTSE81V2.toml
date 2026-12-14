@@ -1,8 +1,0 @@
-kind = "create"
-title = "Obtain SADI v2.7 firmware source or images (none in repo)"
-type = "task"
-category = "todo"
-priority = "medium"
-at = "2026-12-13T05:53:05Z"
-actor = "lognd"
-rev = 1

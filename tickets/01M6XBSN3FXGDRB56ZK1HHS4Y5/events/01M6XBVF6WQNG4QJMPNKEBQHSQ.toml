@@ -1,6 +1,0 @@
-kind = "field"
-field = "scope"
-new = ["crates/sadi-py/tests/test_acq.py"]
-at = "2026-11-08T10:39:19Z"
-actor = "lognd"
-rev = 1

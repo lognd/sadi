@@ -2,12 +2,13 @@
 id = "01M730K5BRST4QJ68VYQBA1KD9"
 title = "Ship an example lab plugin (tracked, loadable via SADI_PLUGIN_PATH) as a worked demo"
 type = "story"
-category = "in-progress"
+category = "done"
+outcome = "wont-fix"
 priority = "medium"
 points = 2
 reporter = "lognd"
 created = "2026-11-10T15:17:59Z"
-updated = "2026-11-10T15:20:03Z"
+updated = "2026-12-14T17:22:30Z"
 labels = ["creates:python/tests/plugins/test_example_plugin.py", "creates:examples/**"]
 scope = ["examples/**", "python/tests/plugins/test_example_plugin.py", "docs/plugins.md"]
 

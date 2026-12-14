@@ -1,0 +1,10 @@
++++
+id = "01M9TT26NM5979XGFACFVVGSW4"
+title = "Replace third-party material with links and class citations"
+type = "docs"
+category = "todo"
+priority = "medium"
+reporter = "lognd"
+created = "2026-12-14T17:37:01Z"
+updated = "2026-12-14T17:37:01Z"
++++

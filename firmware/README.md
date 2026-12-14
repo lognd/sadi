@@ -1,39 +1,43 @@
 # Firmware
 
-Status: rebuilt from scratch from the protocol docs (the v2.7 source is
-unavailable and the recovery route was dropped; see ticket 01M9PZCGZK0E3HPD4BQTSE81V1).
-Scope: the v1.003 MOM protocol only. The v3.41 firmware is not rebuilt.
+Status: current
 
-Target: ATxmega64A3U, 32 MHz internal RC with DFLL, 8-bit parallel FIFO to the
-FTDI bridge ([../docs/protocol.md](../docs/protocol.md) section 1).
+`crates/sadi-fw` is a from-scratch implementation of the v1.003 MOM protocol,
+written from [../docs/protocol.md](../docs/protocol.md) because the v2.7 source
+is not available (ticket 01M9PZCGZK0E3HPD4BQTSE81V1). The v3.41 protocol and the
+pendulum image's behaviour are not implemented.
+
+Target: ATxmega64A3U at 32 MHz with an 8-bit parallel FIFO to the FTDI bridge
+(protocol.md section 1).
 
 ## What exists
 
-- `crates/sadi-fw`: the portable firmware core, `no_std`, no `unsafe`.
-  - `rx` command parser (62-byte frames, tail check, rescan on mismatch).
-  - `tx` packet builders and the 50-sample data stream.
-  - `device` state machine (Booted, Stopped, Running) over a `Hal` trait.
-  - `ads8688` command words and register frames.
-- The `Hal` trait is the only hardware boundary. Tests drive the core with a
-  recording fake board and check the output byte for byte against
-  [../docs/protocol-vectors.json](../docs/protocol-vectors.json), and against the
-  `sadi-proto` reference decoder.
+- `rx`: parser for the 62-byte command frame, with tail check and rescan.
+- `tx`: packet builders and the 50-sample data stream.
+- `device`: state machine (booted, stopped, running) over a `Hal` trait.
+- `ads8688`: ADC command words and register frames.
 
-## What does not exist yet
+The core is `no_std` with no `unsafe`. The `Hal` trait is its only hardware
+boundary. Tests drive it with a recording fake board and compare the output
+byte for byte with [../docs/protocol-vectors.json](../docs/protocol-vectors.json)
+and with the `sadi-proto` decoder.
 
-- An XMEGA register-level `Hal` implementation and an AVR image build. Both
-  need the board and the user; see [hardware-map.md](hardware-map.md) for the
-  pin and peripheral map the HAL must implement and [build.md](build.md) for
-  the commands.
-- No `firmware/images/` exist. Nothing here has run on hardware.
+## What does not exist
 
-## Decisions to verify on hardware
+- An XMEGA register-level `Hal` implementation ([hardware-map.md](hardware-map.md)
+  lists what it must drive).
+- An AVR cross-build and image ([build.md](build.md)). To run a board today,
+  flash the vendor image ([tutorial 3](../docs/tutorials/03-flash.md)).
 
-Recorded as rows in [../docs/hardware-verification.md](../docs/hardware-verification.md):
+## Choices to confirm on hardware
 
-- The data-stream phase and msgCount reset on Start and Stop.
-- A Query received mid data packet is answered at the next packet boundary.
-- msgCount is 0 on the first packet after Start.
+Each has a row in
+[../docs/hardware-verification.md](../docs/hardware-verification.md):
+
+- Start and Stop restart the data-stream phase, and msgCount is 0 on the first
+  packet after Start (row 17). The vendor image does not reset its phase
+  (protocol.md section 3.4); this is a deliberate difference.
+- A Query received during a data packet is answered at the next packet boundary
+  (row 18).
 - The ADS8688 register write frame is `(addr << 9) | 0x100 | value`, from the
-  datasheet.
-- Range codes are passed to the ADC verbatim, valid or not.
+  datasheet; range codes are passed through unchecked (row 19).

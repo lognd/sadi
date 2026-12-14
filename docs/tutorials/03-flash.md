@@ -1,26 +1,49 @@
 # 3. Flash it
 
-Status: blocked until an AVR image exists (see [firmware/build.md](../../firmware/build.md))
+Status: current
 
-Needs an Atmel/Microchip PDI programmer connected to the board's PDI header and
-a tool such as `avrdude` (part `x64a3u`).
+This is the vendor procedure from `readme.txt` in the v2.7 kit. It programs the
+board over its USB cable through the bootloader; no external programmer is
+needed. This project has not yet run it on a board (row 20 of
+[hardware verification](../hardware-verification.md)).
 
-```
-avrdude -c atmelice_pdi -p x64a3u -U flash:w:firmware/images/<image>.hex:i
-avrdude -c atmelice_pdi -p x64a3u -U flash:v:firmware/images/<image>.hex:i
-```
+**It erases the chip.** Have the image you want to restore before you start.
+Disconnect live signal sources.
 
-The second command verifies. Programmer name depends on your hardware; use
-`avrdude -c ?` to list them. Do not flash with inputs connected to a live
-signal source.
+1. Move the slide switch so that the red boot LED lights.
+2. Unplug and replug USB, or press the MCU reset button. The chip is now in the
+   bootloader.
+3. From the unpacked kit directory, program it:
 
-On Linux install the udev rules so the board is usable without root:
+   ```
+   avrdude -p ATxmega64A3U -c flip2 -e -U SADI_MOM_v1.003.hex
+   ```
 
-```
+   The kit's `EML3301C_prog.bat` runs exactly this. `EML4314C_prog.bat` flashes
+   `SADI_Pendulum_CC_v1.115.hex` instead.
+4. Move the slide switch back so the red LED is off.
+5. Unplug and replug USB, or press reset, to start the new firmware.
+
+`avrdude` checks what it wrote and reports an error if it differs.
+
+## If the bootloader is not found
+
+`flip2` talks to the bootloader as a USB DFU device, which needs a driver that
+libusb can use. The vendor's `Bootloader+GUI.zip` ships libusb files and an
+installer script. That script copies drivers into the Windows system folders
+with administrator rights: read it before running it. Which driver current
+Windows versions need is unverified.
+
+## Linux
+
+Install the udev rules so the board is usable without root:
+
+```sh
 sudo cp packaging/udev/99-sadi.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger
 sudo usermod -aG dialout $USER
 ```
 
-These rules are unverified on real hardware; see
-[hardware-verification.md](../hardware-verification.md).
+These rules cover the FTDI bridge. They do not cover the bootloader, so run
+`avrdude` with `sudo` if it reports a permission error. Both are unverified on
+hardware.

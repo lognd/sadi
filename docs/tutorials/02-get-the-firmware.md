@@ -1,16 +1,29 @@
 # 2. Get the firmware
 
-The firmware is rebuilt from the protocol docs; there is no vendor image in the
-repo. The portable core lives in `crates/sadi-fw` and is documented in
-[firmware/README.md](../../firmware/README.md).
+Status: current
 
-Check the core on your computer (no board needed):
+## Vendor images
+
+The images come from the vendor kit
+`SADI+2.7+firmware+and+avrdude+8+x64.zip`, which also contains `avrdude` and two
+batch files. This repository does not redistribute them: download the kit from
+the [vendor page](https://www.ootbelec.com/store/p/sadi) (direct link in
+[sources](../sources.md)) and check your copy against
+the hashes listed there:
+
+```sh
+sha256sum SADI_MOM_v1.003.hex
+```
+
+On Windows PowerShell use `Get-FileHash SADI_MOM_v1.003.hex`.
+
+## Replacement core
+
+`crates/sadi-fw` is a rewrite of the MOM protocol logic. It runs on your
+computer only; there is no board image yet:
 
 ```sh
 cargo test -p sadi-fw
 ```
 
-The tests compare every byte the firmware emits with
-`docs/protocol-vectors.json`. An image for the board does not exist yet: it
-needs an XMEGA hardware layer and a cross build, see
-[firmware/build.md](../../firmware/build.md).
+See [firmware/README.md](../../firmware/README.md).

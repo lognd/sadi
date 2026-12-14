@@ -1,15 +1,30 @@
-# SADI v2.7 firmware
+# SADI v2.7 firmware and tutorials
 
-Firmware for the Out-of-the-Box Electronics SADI v2.7 data-acquisition board
-(ATxmega64A3U behind an FTDI FIFO), plus tutorials on flashing, connecting and
-using it.
+The SADI is a USB data-acquisition board from Out of the Box Electronics
+(ATxmega64A3U behind an FTDI bridge). This repository holds what is needed to
+flash it, talk to it and replace its firmware:
 
-- [firmware/](firmware/README.md): the firmware, its status and rebuild spec.
-- [docs/tutorials/](docs/tutorials/README.md): step-by-step tutorials.
-- [docs/protocol.md](docs/protocol.md): the wire protocol reference.
-- `crates/sadi-proto`: a Rust host library and the `hwprobe` tool, kept as a
-  pilot and worked example for the tutorials (not a product of this repo).
+- [docs/tutorials/](docs/tutorials/README.md): flashing, connecting and using
+  the board, step by step.
+- [firmware/](firmware/README.md): a from-scratch Rust firmware core for the
+  v1.003 MOM protocol, with its hardware map and build notes.
+- [docs/protocol.md](docs/protocol.md): the wire protocol, with
+  [test vectors](docs/protocol-vectors.json).
+- [docs/hardware-verification.md](docs/hardware-verification.md): everything
+  that still has to be checked on a physical board.
+- [docs/sources.md](docs/sources.md): the vendor files the facts come from.
+- `crates/sadi-proto`: a Rust host library and the `hwprobe` bench tool.
 - `packaging/udev/99-sadi.rules`: Linux device permissions.
 
-Project status: the original v2.7 source was lost with its machine. See
-[firmware/README.md](firmware/README.md) for how it is being recovered.
+## Status
+
+- The vendor v1.003 image can be flashed over USB
+  ([tutorial 3](docs/tutorials/03-flash.md)).
+- The replacement core passes host tests but has no board layer and no image,
+  and has never run on hardware.
+- The protocol comes from static analysis; no board has confirmed it.
+
+## Check it
+
+    cargo test -p sadi-fw
+    cargo test -p sadi-proto

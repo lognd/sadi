@@ -1,5 +1,5 @@
 # SADI: non-root access to FTDI interfaces. UNVERIFIED until a hardware
-# session (docs/protocol.md section 10, docs/portability.md).
+# session (docs/protocol.md section 10, docs/hardware-verification.md).
 #
 # Install: sudo cp 99-sadi.rules /etc/udev/rules.d/
 #          sudo udevadm control --reload-rules && sudo udevadm trigger

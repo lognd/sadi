@@ -4,7 +4,8 @@ title = "chore: update serde_json and yanked crates for RUSTSEC-2026-0649/0650/0
 type = "chore"
 category = "todo"
 priority = "medium"
+points = 1
 reporter = "lognd"
 created = "2026-12-14T18:03:17Z"
-updated = "2026-12-14T18:03:17Z"
+updated = "2026-12-14T18:03:23Z"
 +++

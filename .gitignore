@@ -22,10 +22,7 @@ coverage.xml
 FROBLEMS.md
 .env
 node_modules/
-python/tests/fixtures/real_fp/
 private/
 /plugins/
-python/sadi/_ui/*
-!python/sadi/_ui/.gitkeep
 test-results/
 playwright-report/

@@ -14,7 +14,8 @@ Everything below comes from static analysis only (no board was connected):
 - `SADI_MOM_v1.003.hex` (4678 bytes) and `SADI-3.41HS.hex` (11920 bytes)
   disassembled with `avr-objdump -m avr:106`. Firmware addresses are byte
   offsets into flash.
-- Vendor "LIB 3.0 reference" text was used only for naming.
+- The vendor [LIB 3.0 reference](https://www.ootbelec.com/s/LIB-30-Reference.pdf)
+  was used only for naming.
 
 The images and `momLab.dll` are held (see [sources.md](sources.md)), so `[FW]`
 and `[DLL]` statements can be re-checked.

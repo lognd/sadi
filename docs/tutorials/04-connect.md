@@ -12,7 +12,7 @@ opens it as a serial port.
 On Windows the driver normally installs when the board is first plugged in. If
 it does not, run the installer as administrator, then plug the board in: the
 install is not complete until the hardware has been connected. Antivirus
-software may block the installer. The MOM V1.2 LabVIEW kit carries the same
+software may block the installer. The EML3301C MOM kit carries the same
 driver release under `FTDI_Drivers_for_SADI/`, and a newer one,
 `CDM2123620_Setup.zip`, is listed in [sources](../sources.md).
 
@@ -32,7 +32,7 @@ No board? Replace `--port <PORT>` with `--sim clean`. All options are in
 
 ## LabVIEW
 
-The vendor route is the V1.2 kit: open `SADI_MOM_V1_2_start.vi`, and restart
-LabVIEW if the driver was installed while it was open. The course handout
+The course route is the EML3301C MOM kit: open `SADI_MOM_V1_2_start.vi`, and restart
+LabVIEW if the driver was installed while it was open. The course material
 behind these driver notes does not support macOS. This project has not run the
 kit.

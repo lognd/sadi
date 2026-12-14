@@ -18,7 +18,8 @@ a firmware or DLL address, a test vector, or a capture. Mark what is inferred
 or unverified. A change to behaviour updates
 [protocol.md](docs/protocol.md) and the vectors in the same change.
 
-Do not commit vendor binaries, or copy the text of vendor or course documents.
+Do not commit vendor binaries, or copy the text of vendor or course documents;
+link to the source, or cite the class.
 Keep your copies in `sadi-ref/`, which git ignores, and record a file's hash in
 [sources.md](docs/sources.md).
 

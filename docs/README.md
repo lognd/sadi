@@ -20,7 +20,8 @@ commit.
 |---|---|
 | [protocol.md](protocol.md) | Wire protocol, v1.003 and v3.41 |
 | [protocol-vectors.json](protocol-vectors.json) | Test vectors |
-| [vendor-lib30-reference.txt](vendor-lib30-reference.txt) | Text of the vendor LIB 3.0 reference |
+| [LIB 3.0 reference](https://www.ootbelec.com/s/LIB-30-Reference.pdf) | Vendor library reference (external) |
+| [SADI 2 specifications](https://www.ootbelec.com/s/SADI-2-Specifications.pdf) | Vendor specification (external) |
 | [sources.md](sources.md) | Vendor files, hashes and gaps |
 
 ## Host crate

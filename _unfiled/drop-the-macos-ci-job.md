@@ -4,7 +4,8 @@ title = "Drop the macOS CI job"
 type = "chore"
 category = "todo"
 priority = "medium"
+points = 1
 reporter = "lognd"
 created = "2026-12-14T17:57:33Z"
-updated = "2026-12-14T17:57:33Z"
+updated = "2026-12-14T17:57:35Z"
 +++

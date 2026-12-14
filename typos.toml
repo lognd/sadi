@@ -1,0 +1,13 @@
+[files]
+# frob:ticket 01M9TVJ8YQFXCW55K4RJ9PFW2V
+extend-exclude = ["changelog.d/", "Cargo.lock", "frob.lock"]
+
+[default]
+# Ticket ULIDs are not words.
+extend-ignore-identifiers-re = ["[0-9A-HJKMNP-TV-Z]{26}"]
+
+[default.extend-words]
+aout = "aout" # AOUT0/AOUT1, analog output channels
+datas = "datas" # data packets, in tests
+mis = "mis" # "mis-configured"
+strat = "strat" # proptest strategy

@@ -2,11 +2,20 @@
 
 Status: current
 
-- Port not listed: check the udev rules and group membership (tutorial 3), then
-  re-plug.
-- Missing or garbled packets: the decoder resyncs on the sync byte and tail;
-  see [device/codec.md](../device/codec.md). More than 4096 queued bytes means
-  host saturation; purge and restart the stream.
-- No answer to Query: the board may run the other protocol (v1.003 versus
-  v3.41); see [device/v3.md](../device/v3.md).
-- Unexpected values: confirm the ADC range code and that inputs are inside it.
+- **Red boot LED lit and no answer:** the board is in the bootloader. Move the
+  switch back and replug (tutorial 3).
+- **`avrdude` finds no device:** check the switch, replug, then see the driver
+  note in [tutorial 3](03-flash.md).
+- **Port not listed:** check the FTDI driver (Windows) or the udev rules and
+  group membership (Linux), then replug.
+- **No answer to Query:** the board may run the 3.41 image, which uses another
+  protocol and ignores v1.003 commands (protocol.md section 9; see
+  [device/v3.md](../device/v3.md)).
+- **Missing or garbled packets:** the decoder resynchronises on `55` and the
+  tail ([device/codec.md](../device/codec.md)). The vendor DLL discards its
+  buffer when more than 4096 bytes are waiting (protocol.md section 1), so read
+  continuously.
+- **Unexpected voltages:** check the range code sent in Start and that the input
+  is inside that range.
+- **Bad image flashed:** repeat [tutorial 3](03-flash.md) with a known good
+  image.

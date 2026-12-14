@@ -26,3 +26,6 @@ private/
 /plugins/
 test-results/
 playwright-report/
+
+# Vendor reference material: kept locally, never committed.
+/sadi-ref/

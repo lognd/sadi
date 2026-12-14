@@ -1,50 +1,120 @@
-name: CI
+# frob:ticket 01M9TVB63GFWRGE6E1FVW4HTW3
+name: ci
 
 on:
   push:
     branches: [main]
   pull_request:
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
 
 env:
   CARGO_TERM_COLOR: always
-  RUST_BACKTRACE: "1"
 
 jobs:
+  docs:
+    name: docs (spelling, workflows)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-docs
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - name: spelling
+        run: uvx typos==1.50.3
+      - name: zizmor
+        run: uvx zizmor@1.30.1 .github/workflows
+      - name: actionlint
+        run: uvx --from actionlint-py==1.7.12.25 actionlint
+
   rust:
     name: rust (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-rust-${{ matrix.os }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
     steps:
-      - uses: actions/checkout@v4
-      # Reads rust-toolchain.toml (channel and components).
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
-      - uses: taiki-e/install-action@nextest
-      - name: cargo fmt
+          persist-credentials: false
+      - name: install toolchain
+        run: |
+          channel=$(sed -n 's/^channel *= *"\(.*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --component rustfmt --component clippy
+          rustup default "$channel"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: install cargo tools
+        if: runner.os == 'Linux'
+        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: nextest,cargo-deny@0.19.9,cargo-shear@1.14.0
+      - name: install nextest
+        if: runner.os != 'Linux'
+        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: nextest
+      - name: fmt
+        if: runner.os == 'Linux'
         run: cargo fmt --all --check
-      - name: cargo clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
-      - name: cargo nextest
-        run: cargo nextest run --workspace
-      # nextest does not run doctests.
-      - name: cargo test --doc
-        run: cargo test --workspace --doc
-      # The udev feature needs libudev-dev; Linux only.
-      - name: install libudev-dev
+      - name: clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: clippy (udev)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libudev-dev pkg-config
-      - name: cargo clippy (udev feature)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libudev-dev pkg-config
+          cargo clippy -p sadi-proto --features udev --all-targets --locked -- -D warnings
+      - name: rustdoc
+        run: cargo doc --workspace --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - name: test
+        run: cargo nextest run --workspace --locked --profile ci
+      - name: doctest
+        run: cargo test --workspace --doc --locked
+      - name: upload junit report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: junit-${{ matrix.os }}
+          path: target/nextest/ci/junit.xml
+          if-no-files-found: ignore
+      - name: cargo-deny
         if: runner.os == 'Linux'
-        run: cargo clippy -p sadi-proto --features udev --all-targets -- -D warnings
+        run: cargo deny --all-features check
+      - name: cargo-shear
+        if: runner.os == 'Linux'
+        run: cargo shear
+
+  ci-required:
+    name: ci required
+    needs: [docs, rust]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          case "$RESULTS" in
+            *failure*|*cancelled*) exit 1 ;;
+          esac

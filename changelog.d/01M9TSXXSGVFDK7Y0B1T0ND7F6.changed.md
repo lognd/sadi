@@ -1,0 +1,1 @@
+Rewrote the README with a banner and a documentation map (replacing docs/index.md), added LICENSE and CONTRIBUTING.md, and recorded the MOM V1.2 kit, newer FTDI driver and commissioning handout in the sources and tutorials.

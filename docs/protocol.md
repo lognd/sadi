@@ -14,7 +14,11 @@ Everything below comes from static analysis only (no board was connected):
 - `SADI_MOM_v1.003.hex` (4678 bytes) and `SADI-3.41HS.hex` (11920 bytes)
   disassembled with `avr-objdump -m avr:106`. Firmware addresses are byte
   offsets into flash.
-- Vendor "LIB 3.0 reference" text was used only for naming.
+- The vendor [LIB 3.0 reference](https://www.ootbelec.com/s/LIB-30-Reference.pdf)
+  was used only for naming.
+
+The images and `momLab.dll` are held (see [sources.md](sources.md)), so `[FW]`
+and `[DLL]` statements can be re-checked.
 
 Confidence tags used throughout:
 
@@ -250,7 +254,7 @@ unipolar (5,6,7,15):   int14 = div4( (int16)raw )
 `volts` in `adcVoltage[ch][k]` (double, offset 0x18); `momLab_GetVoltage(inst,
 ch, k)` returns the latter (k >= 50 reads sample 0).
 
-Known DLL quirks (the Rust codec should expose a bug-compatible mode and an
+Known DLL quirks (`sadi-proto` offers a bug-compatible mode and an
 "ideal" mode; the vectors carry both `volts_dll` and `volts_ideal`):
 
 - Bipolar: the offset should be 0x8000, not 0x7FFF. Result: raw 0x0000

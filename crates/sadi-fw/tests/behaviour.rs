@@ -244,7 +244,6 @@ fn back_to_back_commands_both_execute() {
 }
 
 proptest! {
-    // frob:tests crates/sadi-fw/src/rx.rs::CommandParser.push
     #[test]
     fn junk_without_sync_never_hides_a_command(junk in proptest::collection::vec(any::<u8>().prop_filter("no sync", |b| *b != 0x55), 0..200), op in 1u8..=4) {
         let mut p = CommandParser::new();
@@ -254,7 +253,6 @@ proptest! {
         prop_assert_eq!(got.len(), 1);
     }
 
-    // frob:tests crates/sadi-fw/src/rx.rs::CommandParser.push
     #[test]
     fn arbitrary_bytes_never_panic_and_buffer_is_bounded(bytes in proptest::collection::vec(any::<u8>(), 0..2000)) {
         let mut p = CommandParser::new();
@@ -263,4 +261,25 @@ proptest! {
             prop_assert!(p.pending() < sadi_fw::COMMAND_LEN);
         }
     }
+}
+
+// frob:ticket 01M9TS72QQB9SW9564CMW9RRV6
+// frob:tests crates/sadi-fw/src/rx.rs::CommandParser.push
+// frob:tests crates/sadi-fw/src/rx.rs::CommandParser.pending
+#[test]
+fn pending_counts_an_unfinished_frame() {
+    let mut p = CommandParser::new();
+    assert_eq!(p.pending(), 0);
+    for &b in &command(1, &[])[..3] {
+        assert!(p.push(b).is_none());
+    }
+    assert_eq!(p.pending(), 3);
+}
+
+// frob:ticket 01M9TS72QQB9SW9564CMW9RRV6
+// frob:tests crates/sadi-fw/src/ads8688.rs::write_register_frame
+#[test]
+fn write_register_frame_packs_address_write_bit_and_value() {
+    use sadi_fw::ads8688::{write_register_frame, REG_RANGE_CH0};
+    assert_eq!(write_register_frame(REG_RANGE_CH0, 1), 0x0B01);
 }

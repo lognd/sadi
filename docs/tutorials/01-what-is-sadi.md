@@ -17,6 +17,9 @@ FTDI bridge to the computer. The vendor specification (Spec, see
 | Reference voltage | 4.096 V, about 15 mA | 3 |
 | Idle current | about 70 mA | 3 |
 
+Revision 2.7 connects over USB-C (course commissioning handout, see
+[sources](../sources.md)).
+
 What you can use depends on the firmware on the board:
 
 | Image | Used by | Reads |

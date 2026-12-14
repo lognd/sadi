@@ -17,6 +17,9 @@ sha256sum SADI_MOM_v1.003.hex
 
 On Windows PowerShell use `Get-FileHash SADI_MOM_v1.003.hex`.
 
+The vendor's LabVIEW kit, `SADI_MOM_V1_2.zip`, carries a byte-identical MOM
+image with its own flashing script ([sources](../sources.md)).
+
 ## Replacement core
 
 `crates/sadi-fw` is a rewrite of the MOM protocol logic. It runs on your

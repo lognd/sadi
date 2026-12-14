@@ -16,9 +16,8 @@ Everything below comes from static analysis only (no board was connected):
   offsets into flash.
 - Vendor "LIB 3.0 reference" text was used only for naming.
 
-The two images are held (see [sources.md](sources.md)), so `[FW]` statements
-can be re-checked. `momLab.dll` is no longer held, so the v1.003 `[DLL]`
-statements cannot.
+The images and `momLab.dll` are held (see [sources.md](sources.md)), so `[FW]`
+and `[DLL]` statements can be re-checked.
 
 Confidence tags used throughout:
 

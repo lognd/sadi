@@ -2,7 +2,7 @@
 
 Status: current
 
-Host tests, from the repository root (toolchain pinned in
+Host tests, from the repository root (stable toolchain, set in
 `rust-toolchain.toml`, no board needed):
 
     cargo fmt --all --check

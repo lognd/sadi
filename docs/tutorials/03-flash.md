@@ -34,6 +34,12 @@ installer script. That script copies drivers into the Windows system folders
 with administrator rights: read it before running it. Which driver current
 Windows versions need is unverified.
 
+The MOM V1.2 LabVIEW kit has a second installer,
+`OOTB_Libusb_install_RUN_THIS.bat`, which asks for administrator rights and
+copies `libusb0.dll` and `libusb0.sys` into the system folders. Its flashing
+script, `prog_RUN_THIS_SECOND_THEN_DONE.bat`, runs the same `avrdude` command
+as step 3.
+
 ## Linux
 
 Install the udev rules so the board is usable without root:

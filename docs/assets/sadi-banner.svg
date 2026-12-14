@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="sadi: firmware, protocol and tutorials for the SADI data-acquisition board">
+  <rect width="1200" height="320" fill="#0d1f1a"/>
+  <!-- circuit traces -->
+  <g fill="none" stroke="#2f6b55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 52H150L190 92H300"/>
+    <path d="M0 268H120L170 218H300"/>
+    <path d="M1200 60H1050L1010 100H930"/>
+    <path d="M1200 262H1080L1040 222H950"/>
+  </g>
+  <g fill="#c9a227">
+    <circle cx="300" cy="92" r="7"/><circle cx="300" cy="218" r="7"/>
+    <circle cx="930" cy="100" r="7"/><circle cx="950" cy="222" r="7"/>
+  </g>
+  <!-- sampled waveform -->
+  <path d="M90 160 C120 90 150 90 180 160 S240 230 270 160 S330 90 360 160" fill="none" stroke="#7ee0b0" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#ffffff">
+    <circle cx="90" cy="160" r="6"/><circle cx="135" cy="107" r="6"/><circle cx="180" cy="160" r="6"/>
+    <circle cx="225" cy="213" r="6"/><circle cx="270" cy="160" r="6"/><circle cx="315" cy="107" r="6"/>
+    <circle cx="360" cy="160" r="6"/>
+  </g>
+  <text x="440" y="172" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="112" font-weight="700" letter-spacing="4">sadi</text>
+  <text x="446" y="216" fill="#cdebdc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25">firmware, wire protocol and tutorials</text>
+  <text x="446" y="250" fill="#cdebdc" fill-opacity="0.72" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25">for a USB data-acquisition board</text>
+</svg>

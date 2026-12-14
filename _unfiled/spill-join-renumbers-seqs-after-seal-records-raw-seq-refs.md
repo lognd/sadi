@@ -2,11 +2,12 @@
 id = "01M72D7HV896669TN0TZCAYZK3"
 title = "Spill join renumbers seqs after SEAL records (raw-seq refs shift)"
 type = "bug"
-category = "todo"
+category = "done"
+outcome = "wont-fix"
 priority = "low"
 reporter = "lognd"
 created = "2026-11-10T09:39:35Z"
-updated = "2026-11-10T09:39:35Z"
+updated = "2026-12-14T17:22:27Z"
 scope = ["python/sadi/store/spill.py", "python/tests/store/test_spill.py"]
 
 [[acceptance]]

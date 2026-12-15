@@ -58,7 +58,7 @@ keeps a list of the ones a board still has to confirm.
    would settle it.
 
 ```text
-  computer                                        SADI board
+  computer                                              SADI board
   sadi-proto  <--USB-->  FTDI bridge  <--8-bit FIFO-->  ATxmega64A3U
   momLab.dll                                            vendor image, or sadi-fw (no image yet)
 ```
